@@ -202,7 +202,8 @@ WorkWatch/
 │
 ├── main.py                       # Orquestrador principal das threads e do shutdown limpo
 │
-├── config.json                   # Configurações gerais do sistema
+├── config/
+│   └── config.json               # Configurações gerais do sistema
 │
 ├── monitor/
 │   ├── window_tracker.py         # Monitoramento da janela ativa
@@ -355,6 +356,16 @@ python main.py
  
 ---
  
+### Conferir antes de iniciar
+
+```bash
+python main.py --validar-config
+```
+
+O comando valida `config/config.json` e lista os módulos que iniciariam, sem abrir câmera, importar os módulos de monitoramento ou escrever logs. Também aceita um arquivo explícito: `python main.py --validar-config caminho/config.json`. A validação não testa periféricos e dependências dos módulos. Ajuste `enabled` para ativar só o que você precisa antes da execução normal.
+
+Testes de configuração (sem webcam, logs ou Windows): `python -m unittest discover -s tests -v`.
+
 ## 🧪 Requisitos e Observações Técnicas
  
 - Projeto recomendado para ambiente Windows.
